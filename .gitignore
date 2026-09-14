@@ -1,0 +1,11 @@
+.DS_Store
+
+# Sources et données en clair : jamais commitées.
+# Seul data/exercices.enc.json (chiffré) est publié.
+data/*.epub
+data/exercices.json
+
+# Phrase de passe du scellement
+tools/.sealkey
+
+__pycache__/

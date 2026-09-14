@@ -1,0 +1,72 @@
+#!/bin/sh
+# Garde-fou : rien du livre ne doit partir en clair dans un dépôt public.
+#
+#   1. refuse le commit si une source en clair est en zone de staging ;
+#   2. rescelle data/exercices.enc.json si le JSON en clair a changé.
+#
+# Installation (une fois par clone) :
+#   git config core.hooksPath tools/hooks
+
+set -e
+
+ROOT=$(git rev-parse --show-toplevel)
+PLAIN="$ROOT/data/exercices.json"
+SEALED="$ROOT/data/exercices.enc.json"
+
+# -z : sortie brute séparée par NUL. Sans lui git échappe et met entre guillemets
+# les chemins contenant espaces ou accents — et les motifs ne matchent plus.
+staged=$(git diff --cached --name-only --diff-filter=ACM -z | tr '\0' '\n')
+
+# 1. sources en clair -----------------------------------------------------
+leaked=$(printf '%s\n' "$staged" | grep -E '(^|/)data/exercices\.json$|\.epub$' || true)
+if [ -n "$leaked" ]; then
+  echo "pre-commit: refus — ces fichiers ne doivent jamais être commités :" >&2
+  printf '%s\n' "$leaked" | sed 's/^/  /' >&2
+  echo "" >&2
+  echo "  Ce sont les sources en clair du livre. Seul data/exercices.enc.json est publié." >&2
+  echo "  Retire-les avec :  git restore --staged <fichier>" >&2
+  exit 1
+fi
+
+# 2. phrase de passe de test ----------------------------------------------
+# Le scellé est public : le publier avec la passe d'exemple reviendrait à ne
+# rien chiffrer du tout.
+if printf '%s\n' "$staged" | grep -q 'data/exercices\.enc\.json$' &&
+   [ -f "$ROOT/tools/.sealkey" ] &&
+   grep -qxF -e 'change-moi-avant-de-commiter' \
+             -e 'ta phrase de passe' \
+             -e 'ma phrase de passe' \
+             -e 'REMPLACE-MOI' "$ROOT/tools/.sealkey"; then
+  echo "pre-commit: refus — le catalogue est scellé avec une phrase de passe d'exemple," >&2
+  echo "  celles qui figurent en toutes lettres dans le README." >&2
+  echo "  Choisis la tienne — longue, le chiffré est public — puis rescelle :" >&2
+  echo "    printf %s 'REMPLACE-MOI' > tools/.sealkey && chmod 600 tools/.sealkey" >&2
+  echo "    node tools/seal.mjs --force" >&2
+  exit 1
+fi
+
+# 3. rescellement si nécessaire -------------------------------------------
+[ -f "$PLAIN" ] || exit 0
+if [ -f "$SEALED" ] && [ ! "$PLAIN" -nt "$SEALED" ]; then
+  exit 0   # scellé à jour : un commit ordinaire ne paie rien
+fi
+
+NODE=$(command -v node || true)
+if [ -z "$NODE" ]; then
+  # les gestionnaires de versions (mise, nvm, asdf) ne sont pas toujours dans
+  # le PATH d'un hook lancé depuis un client graphique
+  for c in "$HOME/.local/share/mise/installs/node/latest/bin/node" \
+           "$HOME/.nvm/versions/node/*/bin/node" \
+           "$HOME/.asdf/shims/node"; do
+    for n in $c; do [ -x "$n" ] && NODE="$n" && break 2; done
+  done
+fi
+if [ -z "$NODE" ]; then
+  echo "pre-commit: node introuvable, impossible de resceller le catalogue." >&2
+  echo "  Rescelle à la main puis recommite :  node tools/seal.mjs" >&2
+  exit 1
+fi
+
+echo "pre-commit: data/exercices.json a changé, rescellement…"
+"$NODE" "$ROOT/tools/seal.mjs" >&2
+git add "$SEALED"
