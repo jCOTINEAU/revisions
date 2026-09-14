@@ -51,6 +51,13 @@ function load() {
   d.log = Array.isArray(d.log) ? d.log : [];
   d.days = d.days || {};
   d.settings = d.settings || {};
+  // suivi d'entraînement (voie.js) — purement additif, le reste est inchangé
+  const tr = d.training = d.training || {};
+  tr.paliers = tr.paliers || {};          // palier -> actif ?
+  tr.active = tr.active || {};            // exercice -> false si écarté
+  tr.plan = tr.plan || {};                // 'AAAA-MM-JJ' -> [ids]
+  tr.template = tr.template || {};        // jour de semaine (0-6) -> [ids]
+  tr.sessions = Array.isArray(tr.sessions) ? tr.sessions : [];
   for (const m of ['mult', 'letters', 'cesar']) {
     d.settings[m] = Object.assign({}, DEFAULT_SETTINGS[m], d.settings[m]);
   }
@@ -192,20 +199,28 @@ function shuffle(arr) {
 
 /* ================= navigation ================= */
 
-const views = ['home', 'drill', 'summary', 'stats', 'settings'];
+const views = [
+  'home', 'drill', 'summary', 'stats', 'settings',
+  'voie-today', 'voie-catalog', 'voie-week', 'voie-timer',
+];
 const $ = sel => document.querySelector(sel);
+let currentView = 'home';
 
 function show(view) {
   for (const v of views) $(`#view-${v}`).hidden = (v !== view);
+  currentView = view;
   $('#btn-back').hidden = (view === 'home');
   $('#nav-stats').hidden = $('#nav-settings').hidden = (view === 'drill');
   $('#topbar-title').textContent = {
     home: 'Révisions', drill: session ? MODE_LABEL[session.mode] : 'Session',
     summary: 'Résultats', stats: 'Statistiques', settings: 'Réglages',
+    'voie-today': 'Aujourd’hui', 'voie-catalog': 'Catalogue',
+    'voie-week': 'Ma semaine', 'voie-timer': 'Minuteur',
   }[view];
   if (view === 'home') renderHome();
   if (view === 'stats') renderStats();
   if (view === 'settings') renderSettings();
+  if (window.Voie) window.Voie.onShow(view);
   window.scrollTo(0, 0);
 }
 
@@ -724,6 +739,8 @@ $('#nav-settings').addEventListener('click', () => goto('settings'));
 $('#btn-back').addEventListener('click', () => {
   if (session && !confirm('Quitter la session en cours ?')) return;
   session = null;
+  // les vues d'entraînement remontent d'un cran avant de revenir à l'accueil
+  if (window.Voie && window.Voie.back(currentView)) return;
   goto('home');
 });
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
@@ -734,6 +751,14 @@ $('#mastery-map').addEventListener('click', e => {
   const cell = e.target.closest('.cell');
   if (cell) showCardDetail(cell.dataset.id);
 });
+
+/* ================= pont vers voie.js =================
+   app.js est une IIFE : tout y est privé. Plutôt que de la gonfler, on expose
+   juste ce dont le module d'entraînement a besoin. */
+window.App = {
+  get db() { return db; },
+  save, today, addDays, dayKey, goto, fmtSec,
+};
 
 /* démarrage */
 history.replaceState(null, '', location.pathname + location.search);

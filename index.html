@@ -26,6 +26,8 @@
 
 <!-- ===================== ACCUEIL ===================== -->
 <section id="view-home" class="view">
+  <h3 class="section-title">Révisions</h3>
+
   <div class="deck-card" data-mode="mult">
     <div class="deck-head">
       <span class="deck-icon">×</span>
@@ -85,7 +87,115 @@
     </div>
   </div>
 
+  <h3 class="section-title">Entraînement</h3>
+
+  <div class="deck-card" data-mode="voie">
+    <div class="deck-head">
+      <span class="deck-icon">☾</span>
+      <div>
+        <h2>La Voie du Mage</h2>
+        <p class="deck-sub">Entraînements préparatoires</p>
+      </div>
+    </div>
+
+    <!-- verrouillé : le catalogue est chiffré -->
+    <div id="voie-lock">
+      <p class="deck-sub" id="voie-lock-msg">Catalogue chiffré. Saisis la phrase de passe pour l’ouvrir.</p>
+      <form class="unlock" id="voie-unlock">
+        <input type="password" id="voie-pass" placeholder="Phrase de passe"
+               autocomplete="current-password" enterkeyhint="go">
+        <button class="btn primary" type="submit" id="voie-unlock-btn">Ouvrir</button>
+      </form>
+    </div>
+
+    <!-- déverrouillé -->
+    <div id="voie-open" hidden>
+      <div class="deck-counts">
+        <span class="count"><b id="voie-planned">0</b> prévus aujourd’hui</span>
+        <span class="count"><b id="voie-done">0</b> faits</span>
+      </div>
+      <div class="deck-actions">
+        <button class="btn primary" id="voie-go-today">Aujourd’hui</button>
+        <button class="btn ghost" id="voie-go-catalog">Catalogue</button>
+      </div>
+    </div>
+  </div>
+
   <p class="home-footer" id="home-streak"></p>
+</section>
+
+<!-- ===================== ENTRAÎNEMENT — AUJOURD'HUI ===================== -->
+<section id="view-voie-today" class="view" hidden>
+  <div class="tiles" id="voie-today-tiles"></div>
+  <div id="voie-today-list"></div>
+
+  <div class="setting-actions">
+    <button class="btn ghost" id="voie-compose">Composer la journée</button>
+    <button class="btn ghost" id="voie-apply-template">Appliquer le modèle</button>
+    <button class="btn ghost" id="voie-save-template">Enregistrer comme modèle</button>
+    <button class="btn ghost" id="voie-go-week">Ma semaine</button>
+  </div>
+
+  <div id="voie-picker" hidden>
+    <h3 class="section-title">Exercices actifs — coche ceux du jour</h3>
+    <div id="voie-picker-list"></div>
+    <button class="btn primary big" id="voie-picker-done">Terminer</button>
+  </div>
+
+  <p class="settings-note" id="voie-today-note"></p>
+</section>
+
+<!-- ===================== ENTRAÎNEMENT — CATALOGUE ===================== -->
+<section id="view-voie-catalog" class="view" hidden>
+  <h3 class="section-title">Paliers — seuls les paliers actifs alimentent le planning</h3>
+  <div id="voie-paliers" class="paliers"></div>
+  <div id="voie-catalog-list"></div>
+</section>
+
+<!-- ===================== ENTRAÎNEMENT — SEMAINE ===================== -->
+<section id="view-voie-week" class="view" hidden>
+  <div class="tiles" id="voie-week-tiles"></div>
+
+  <h3 class="section-title">Activité — 14 derniers jours</h3>
+  <div class="chart-card">
+    <div id="voie-activity" class="activity-chart"></div>
+  </div>
+
+  <h3 class="section-title">Quota hebdomadaire</h3>
+  <div id="voie-quotas"></div>
+</section>
+
+<!-- ===================== ENTRAÎNEMENT — MINUTEUR ===================== -->
+<section id="view-voie-timer" class="view" hidden>
+  <div class="timer-card">
+    <p class="timer-sub" id="timer-chapter"></p>
+    <h2 class="timer-title" id="timer-title"></h2>
+    <div class="timer-clock" id="timer-clock">00:00</div>
+    <p class="timer-sub" id="timer-goal"></p>
+    <div class="deck-actions">
+      <button class="btn primary" id="timer-toggle">Démarrer</button>
+      <button class="btn ghost" id="timer-finish">Terminer</button>
+    </div>
+  </div>
+
+  <div id="timer-log" hidden>
+    <h3 class="section-title">Séance terminée</h3>
+    <div class="chart-card">
+      <p id="timer-log-sub" class="deck-sub"></p>
+      <label class="note-label">Ressenti (facultatif)
+        <textarea id="timer-note" rows="3" placeholder="Ce que tu as observé…"></textarea>
+      </label>
+      <div class="deck-actions">
+        <button class="btn primary" id="timer-save">Marquer comme fait</button>
+        <button class="btn ghost" id="timer-discard">Ne pas compter</button>
+      </div>
+    </div>
+  </div>
+
+  <details id="timer-steps" class="ex-detail">
+    <summary>Déroulé de l’exercice</summary>
+    <div id="timer-steps-body"></div>
+  </details>
 </section>
 
 <!-- ===================== SESSION ===================== -->
@@ -164,6 +274,13 @@
     <label>Taille de l'entraînement libre <input type="number" min="5" max="100" data-key="practiceSize"></label>
   </div>
 
+  <h3 class="section-title">Entraînement</h3>
+  <div class="setting-actions">
+    <button class="btn ghost" id="voie-forget">Oublier la phrase de passe</button>
+  </div>
+  <p class="settings-note">Le catalogue déchiffré est gardé sur cet appareil pour ne pas
+    avoir à le ressaisir. « Oublier » le purge : il faudra le rouvrir à la prochaine visite.</p>
+
   <h3 class="section-title">Données</h3>
   <div class="setting-actions">
     <button class="btn ghost" id="btn-export">Exporter (JSON)</button>
@@ -178,5 +295,6 @@
 <div id="tooltip" class="tooltip" hidden></div>
 
 <script src="./app.js"></script>
+<script src="./voie.js"></script>
 </body>
 </html>
