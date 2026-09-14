@@ -55,9 +55,20 @@ function load() {
   const tr = d.training = d.training || {};
   tr.paliers = tr.paliers || {};          // palier -> actif ?
   tr.active = tr.active || {};            // exercice -> false si écarté
-  tr.plan = tr.plan || {};                // 'AAAA-MM-JJ' -> [ids]
-  tr.template = tr.template || {};        // jour de semaine (0-6) -> [ids]
+  tr.plan = tr.plan || {};                // 'AAAA-MM-JJ' -> { am, pm, flow }
+  tr.template = tr.template || {};        // jour de semaine (0-6) -> { am, pm, flow }
   tr.sessions = Array.isArray(tr.sessions) ? tr.sessions : [];
+  tr.pref = tr.pref || {};                // exercice -> 'am' | 'pm' | 'any' | 'flow'
+  tr.duree = tr.duree || {};              // exercice -> durée perso en minutes
+  tr.slots = Object.assign({ am: 60, pm: 60 }, tr.slots);   // budget par créneau
+  if (typeof tr.defaultDuree !== 'number') tr.defaultDuree = 15;
+  // migration : les plannings d'avant les créneaux étaient de simples tableaux
+  for (const bag of [tr.plan, tr.template]) {
+    for (const k of Object.keys(bag)) {
+      if (Array.isArray(bag[k])) bag[k] = { am: bag[k], pm: [], flow: [] };
+      else bag[k] = Object.assign({ am: [], pm: [], flow: [] }, bag[k]);
+    }
+  }
   for (const m of ['mult', 'letters', 'cesar']) {
     d.settings[m] = Object.assign({}, DEFAULT_SETTINGS[m], d.settings[m]);
   }
@@ -662,7 +673,9 @@ document.addEventListener('pointerdown', e => {
 /* ================= réglages ================= */
 
 function renderSettings() {
-  document.querySelectorAll('.setting-group').forEach(g => {
+  // [data-mode] : les réglages d'entraînement vivent dans un groupe sans mode,
+  // c'est voie.js qui s'en occupe
+  document.querySelectorAll('.setting-group[data-mode]').forEach(g => {
     const mode = g.dataset.mode;
     g.querySelectorAll('input').forEach(inp => {
       const key = inp.dataset.key;
@@ -671,7 +684,7 @@ function renderSettings() {
   });
 }
 
-document.querySelectorAll('.setting-group input').forEach(inp => {
+document.querySelectorAll('.setting-group[data-mode] input').forEach(inp => {
   inp.addEventListener('change', () => {
     const mode = inp.closest('.setting-group').dataset.mode;
     const key = inp.dataset.key;

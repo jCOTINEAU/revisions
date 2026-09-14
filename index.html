@@ -154,6 +154,21 @@
 
 <!-- ===================== ENTRAÎNEMENT — SEMAINE ===================== -->
 <section id="view-voie-week" class="view" hidden>
+  <div class="week-nav">
+    <button class="icon-btn" id="voie-week-prev" aria-label="Semaine précédente">‹</button>
+    <span id="voie-week-label"></span>
+    <button class="icon-btn" id="voie-week-next" aria-label="Semaine suivante">›</button>
+  </div>
+
+  <button class="btn primary big" id="voie-fill-week">Remplir ma semaine</button>
+  <p class="settings-note" id="voie-week-report"></p>
+  <p class="settings-note" id="voie-week-empty" hidden>
+    Semaine vide. « Remplir ma semaine » répartit les exercices de tes paliers ouverts
+    sur tes créneaux, en priorisant ce que tu as le plus délaissé. Tout n’a pas à tenir
+    dans une seule semaine : la suivante reprendra le reste.</p>
+
+  <div id="voie-week-grid"></div>
+
   <div class="tiles" id="voie-week-tiles"></div>
 
   <h3 class="section-title">Activité — 14 derniers jours</h3>
@@ -161,7 +176,7 @@
     <div id="voie-activity" class="activity-chart"></div>
   </div>
 
-  <h3 class="section-title">Quota hebdomadaire</h3>
+  <h3 class="section-title">Bilan par exercice</h3>
   <div id="voie-quotas"></div>
 </section>
 
@@ -275,6 +290,13 @@
   </div>
 
   <h3 class="section-title">Entraînement</h3>
+  <div class="setting-group">
+    <label>Créneau du matin (min) <input type="number" min="0" max="480" data-slot-budget="am"></label>
+    <label>Créneau du soir (min) <input type="number" min="0" max="480" data-slot-budget="pm"></label>
+    <label>Durée supposée sans indication <input type="number" min="1" max="180" id="voie-default-duree"></label>
+  </div>
+  <p class="settings-note">Ces budgets pilotent « Remplir ma semaine ». La dernière ligne
+    sert aux exercices que le livre laisse « à votre rythme ».</p>
   <div class="setting-actions">
     <button class="btn ghost" id="voie-forget">Oublier la phrase de passe</button>
   </div>

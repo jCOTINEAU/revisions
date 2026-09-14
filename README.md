@@ -24,14 +24,41 @@ Second usage, indépendant des révisions : suivre le programme d'exercices du l
   avec objectif, durée, fréquence et déroulé complet. Les 5 paliers du livre
   (Cheminement → Renaissance) s'ouvrent un par un : seuls les paliers actifs
   alimentent le planning.
-- **Aujourd'hui** — planning composé à la main. Un modèle de semaine enregistré par
-  jour évite de tout re-choisir chaque matin ; il reste modifiable au coup par coup.
+- **Ma semaine** — « Remplir ma semaine » répartit les exercices des paliers ouverts sur
+  deux créneaux quotidiens (1 h le matin, 1 h le soir par défaut, réglables). Chaque
+  exercice porte une préférence *matin / soir / indifférent / au fil de l'eau*, et une
+  durée personnalisable si celle du livre ne convient pas. Tout se déplace ensuite au
+  doigt, d'un jour et d'un créneau à l'autre.
+- **Aujourd'hui** — le jour en cours, découpé par créneau. Composable entièrement à la
+  main, avec un modèle de semaine enregistré par jour.
 - **Minuteur** — préréglé sur la durée indiquée par le livre, ou chronomètre pour les
   exercices « à votre rythme ». Il garde l'écran allumé, sonne et vibre à la fin, puis
   propose d'enregistrer la séance avec un ressenti. Le temps se calcule sur horodatage :
   il reste juste même si l'écran s'éteint pendant l'exercice.
-- **Ma semaine** — avancement de chaque exercice face au quota hebdomadaire déduit de
-  sa « Fréquence », activité sur 14 jours, série de jours consécutifs.
+- **Bilan** — nombre total de séances par exercice, avancement face au quota
+  hebdomadaire déduit de sa « Fréquence », activité sur 14 jours, série de jours
+  consécutifs.
+
+### Comment la semaine se remplit
+
+Une semaine n'a pas à couvrir un palier entier : la progression se fait semaine après
+semaine. Le remplissage ne cherche donc pas à tout caser, mais à prendre ce qui est le
+plus en retard, d'après ce qui a réellement été pratiqué :
+
+```
+intervalIdéal = 7 / quota hebdomadaire      (4 fois/semaine -> 1,75 jour)
+dette         = jours depuis la dernière séance / intervalIdéal
+```
+
+Les créneaux sont parcourus dans l'ordre et prennent à chaque fois l'exercice le plus
+endetté **qui rentre dans le temps restant**. Placer un exercice remet sa dette à zéro,
+si bien qu'un 3×/semaine se répartit tout seul sur trois jours distincts sans qu'aucune
+règle ne le demande, et qu'un exercice délaissé remonte mécaniquement la semaine
+suivante. Ce qui n'a pas pu être placé est affiché, en distinguant « pas la place cette
+semaine » de « trop long pour tes créneaux », qui lui ne se résoudra pas tout seul.
+
+Un exercice demandant plus d'une séance par jour ne peut pas tenir dans deux créneaux :
+il passe au fil de l'eau, tous les jours, hors budget.
 
 ### Le catalogue est chiffré
 

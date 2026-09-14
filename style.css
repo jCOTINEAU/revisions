@@ -345,6 +345,54 @@ main {
 .ex-objectif { font-size: 14px; color: var(--ink-2); font-style: italic; }
 .ex-steps p { font-size: 14px; line-height: 1.55; color: var(--ink); }
 
+.week-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.week-nav span { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+
+.day-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 10px 12px; margin-bottom: 8px;
+}
+.day-card.today { border-color: var(--accent); }
+.day-head { display: flex; align-items: baseline; gap: 8px; }
+.day-head b { font-size: 15px; text-transform: capitalize; }
+.day-head .ex-row-meta { display: inline; margin: 0; }
+.slot { margin-top: 8px; }
+.slot-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px;
+}
+.slot-load { font-weight: 400; font-variant-numeric: tabular-nums; }
+.slot-load.over { color: var(--bad); }
+.day-card .ex-row { padding: 8px 4px 8px 10px; margin-bottom: 4px; }
+
+.mover {
+  background: var(--page); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px; margin: 0 0 8px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.mover-days { display: flex; gap: 5px; }
+.day-chip {
+  flex: 1; padding: 9px 0; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+  font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer;
+}
+.day-chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.mover-slots button { font-size: 12px; }
+
+.pref-seg { margin-bottom: 10px; }
+.pref-seg button { font-size: 12px; padding: 9px 2px; }
+.pref-seg button:disabled { opacity: 0.45; cursor: default; }
+.duree-label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; color: var(--ink-2); gap: 12px; margin-bottom: 10px;
+}
+.duree-label input {
+  width: 76px; padding: 8px; border-radius: 8px; flex: none;
+  border: 1px solid var(--border); background: var(--page); color: var(--ink);
+  font-size: 15px; text-align: center; font-family: inherit;
+}
+
+.quota-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
 .quota + .quota { margin-top: 12px; }
 .quota-head { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
 .quota-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
