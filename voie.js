@@ -318,6 +318,7 @@ function exRow(id, { date, slot, fait = false, actions = true }) {
     ${actions ? `<button class="icon-btn" data-timer="${id}" aria-label="Minuteur">⏱</button>
     <button class="icon-btn" data-toggle-done="${id}" aria-label="${fait ? 'Annuler' : 'Marquer fait'}">${fait ? '↺' : '✓'}</button>` : ''}
     <button class="icon-btn" data-move="${id}" data-date="${date}" data-slot="${slot}" aria-label="Déplacer">⇄</button>
+    <button class="icon-btn danger" data-remove="${id}" data-date="${date}" aria-label="Retirer du planning">✕</button>
   </div>${moving && moving.id === id && moving.date === date && moving.slot === slot ? moverHtml() : ''}`;
 }
 
@@ -855,6 +856,14 @@ function onRowClick(e, apres) {
     apres(); return true;
   }
   if (d.moveCancel !== undefined) { moving = null; apres(); return true; }
+
+  if (d.remove) {
+    // retire l'exercice de ce jour-là seulement ; la séance déjà enregistrée,
+    // elle, reste : elle raconte ce qui a eu lieu
+    togglePlan(d.remove, false, d.date);
+    if (moving && moving.id === d.remove && moving.date === d.date) moving = null;
+    apres(); return true;
+  }
   if (d.moveDate) { moveTo(d.moveDate, moving.slot); apres(); return true; }
   if (d.moveSlot) { moveTo(moving.date, d.moveSlot); apres(); return true; }
 

@@ -364,6 +364,8 @@ main {
 .slot-load { font-weight: 400; font-variant-numeric: tabular-nums; }
 .slot-load.over { color: var(--bad); }
 .day-card .ex-row { padding: 8px 4px 8px 10px; margin-bottom: 4px; }
+.ex-row .icon-btn { font-size: 17px; padding: 6px 8px; flex: none; }
+.ex-row .icon-btn.danger { color: var(--bad); }
 
 .mover {
   background: var(--page); border: 1px solid var(--border);
