@@ -1,11 +1,12 @@
 'use strict';
-const CACHE = 'revisions-v6';
+const CACHE = 'revisions-v7';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './voie.js',
+  './pauses.js',
   './data/exercices.enc.json',
   './manifest.webmanifest',
   './icons/favicon.svg',

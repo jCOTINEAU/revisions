@@ -226,6 +226,7 @@ function shuffle(arr) {
 const views = [
   'home', 'drill', 'summary', 'stats', 'settings',
   'voie-today', 'voie-catalog', 'voie-week', 'voie-timer',
+  'pauses-player', 'pauses-hist',
 ];
 const $ = sel => document.querySelector(sel);
 let currentView = 'home';
@@ -240,11 +241,13 @@ function show(view) {
     summary: 'Résultats', stats: 'Statistiques', settings: 'Réglages',
     'voie-today': 'Aujourd’hui', 'voie-catalog': 'Catalogue',
     'voie-week': 'Ma semaine', 'voie-timer': 'Minuteur',
+    'pauses-player': 'Pause active', 'pauses-hist': 'Pauses — historique',
   }[view];
   if (view === 'home') renderHome();
   if (view === 'stats') renderStats();
   if (view === 'settings') renderSettings();
   if (window.Voie) window.Voie.onShow(view);
+  if (window.Pauses) window.Pauses.onShow(view);
   window.scrollTo(0, 0);
 }
 
@@ -776,6 +779,7 @@ $('#btn-back').addEventListener('click', () => {
   session = null;
   // les vues d'entraînement remontent d'un cran avant de revenir à l'accueil
   if (window.Voie && window.Voie.back(currentView)) return;
+  if (window.Pauses && window.Pauses.back(currentView)) return;
   goto('home');
 });
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {

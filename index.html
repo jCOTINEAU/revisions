@@ -126,7 +126,73 @@
     </div>
   </div>
 
+  <h3 class="section-title">Bouger</h3>
+
+  <div class="deck-card" data-mode="pauses">
+    <div class="deck-head">
+      <span class="deck-icon">⚡</span>
+      <div>
+        <h2>Pauses actives</h2>
+        <p class="deck-sub">Nuque, dos, anti-sédentarité — à la maison</p>
+      </div>
+    </div>
+    <div class="deck-counts">
+      <span class="count"><b id="pauses-today-n">0</b> aujourd’hui</span>
+      <span class="count"><b id="pauses-today-min">0</b> min bougées</span>
+    </div>
+    <div id="pauses-routines"></div>
+    <div class="deck-actions">
+      <button class="btn ghost" id="pauses-hist-btn">Historique</button>
+    </div>
+    <p class="deck-sub" id="pauses-remind-line"></p>
+  </div>
+
   <p class="home-footer" id="home-streak"></p>
+</section>
+
+<!-- ===================== PAUSES — LECTEUR ===================== -->
+<section id="view-pauses-player" class="view" hidden>
+  <div id="pp-live">
+    <div class="progress"><div id="pp-bar"></div></div>
+    <div class="drill-meta"><span id="pp-count"></span><span id="pp-routine"></span></div>
+
+    <div class="timer-card">
+      <h2 class="timer-title" id="pp-step"></h2>
+      <p class="pp-cue" id="pp-cue"></p>
+      <div class="timer-clock" id="pp-clock">—</div>
+      <div class="deck-actions">
+        <button class="btn primary" id="pp-main">Démarrer</button>
+        <button class="btn ghost" id="pp-skip">Passer</button>
+      </div>
+    </div>
+
+    <p class="timer-sub" id="pp-next"></p>
+    <button class="btn ghost big" id="pp-stop">Arrêter</button>
+    <p class="settings-note">Amplitude confortable, jamais de douleur : si ça tire, réduis le mouvement.</p>
+  </div>
+
+  <div id="pp-done" hidden>
+    <h2 class="summary-title">Pause faite ✓</h2>
+    <div class="tiles" id="pp-done-tiles"></div>
+    <button class="btn primary big" id="pp-done-home">Retour à l'accueil</button>
+    <button class="btn ghost big" id="pp-done-hist">Historique</button>
+  </div>
+</section>
+
+<!-- ===================== PAUSES — HISTORIQUE ===================== -->
+<section id="view-pauses-hist" class="view" hidden>
+  <div class="tiles" id="ph-tiles"></div>
+
+  <h3 class="section-title">Minutes bougées — 14 derniers jours</h3>
+  <div class="chart-card">
+    <div id="ph-chart" class="activity-chart"></div>
+  </div>
+
+  <h3 class="section-title">Par routine</h3>
+  <div class="chart-card" id="ph-byroutine"></div>
+
+  <p class="settings-note">Mouvements doux, sans douleur : réduis l'amplitude si ça tire, et
+    consulte un professionnel de santé si une douleur persiste ou s'aggrave.</p>
 </section>
 
 <!-- ===================== ENTRAÎNEMENT — AUJOURD'HUI ===================== -->
@@ -308,6 +374,15 @@
   <p class="settings-note">Le catalogue déchiffré est gardé sur cet appareil pour ne pas
     avoir à le ressaisir. « Oublier » le purge : il faudra le rouvrir à la prochaine visite.</p>
 
+  <h3 class="section-title">Pauses actives</h3>
+  <div class="setting-group">
+    <label>Rappel toutes les (min, 0 = off) <input type="number" min="0" max="240" data-pauses-key="remind"></label>
+    <label>À partir de (heure) <input type="number" min="0" max="23" data-pauses-key="from"></label>
+    <label>Jusqu'à (heure) <input type="number" min="1" max="24" data-pauses-key="to"></label>
+  </div>
+  <p class="settings-note">Le rappel (notification + bandeau sur l'accueil) ne fonctionne que
+    pendant que l'app est ouverte — y compris dans un onglet en arrière-plan sur ordinateur.</p>
+
   <h3 class="section-title">Données</h3>
   <div class="setting-actions">
     <button class="btn ghost" id="btn-export">Exporter (JSON)</button>
@@ -323,5 +398,6 @@
 
 <script src="./app.js"></script>
 <script src="./voie.js"></script>
+<script src="./pauses.js"></script>
 </body>
 </html>

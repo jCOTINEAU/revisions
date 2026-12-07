@@ -94,6 +94,22 @@ main {
 .count b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .deck-actions { display: flex; gap: 10px; }
 
+/* pauses actives */
+.routine-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.routine-row:last-child { border-bottom: none; }
+.routine-row .btn.btn { flex: 0 0 auto; }
+.routine-meta { font-size: 12px; color: var(--ink-2); font-weight: 400; }
+.btn.small { padding: 8px 16px; font-size: 14px; }
+.pp-cue {
+  font-size: 16px; color: var(--ink-2); text-align: center;
+  margin: 4px 0 0; min-height: 44px; max-width: 40ch;
+}
+.activity-col .seg.move { background: var(--accent); border-radius: 3px 3px 0 0; }
+
 .seg {
   display: flex;
   border: 1px solid var(--border);
