@@ -18,52 +18,83 @@ const ROUTINES = [
   {
     id: 'micro', nom: 'Micro-pause', icone: '⚡',
     sous: 'À répéter dans la journée, debout',
+    materiel: 'Debout, aucun matériel.',
     steps: [
-      { t: 'Debout, bouge', c: 'Lève-toi, fais quelques pas, secoue bras et jambes.', s: 40 },
-      { t: 'Roulements d’épaules', c: 'Grands cercles vers l’arrière, amples et lents.', r: 10 },
-      { t: 'Rentrés de menton', c: 'Recule doucement le menton (double menton), tiens 2 s, relâche.', r: 5 },
-      { t: 'Bras au ciel', c: 'Grandis-toi, attrape le ciel, légère extension vers l’arrière.', s: 20 },
-      { t: 'Assis-debout', c: 'Lève-toi de ta chaise et rassieds-toi, sans les mains si possible.', r: 10 },
+      { t: 'Debout, bouge',
+        c: 'Lève-toi de ta chaise. Marche quelques pas, secoue les bras et les jambes pour relancer la circulation.', s: 40 },
+      { t: 'Roulements d’épaules', aka: 'shoulder rolls',
+        c: 'Debout, bras relâchés le long du corps. Monte les épaules vers les oreilles, roule-les vers l’arrière, laisse-les redescendre. Grands cercles lents.', r: 10 },
+      { t: 'Rentrés de menton', aka: 'chin tuck',
+        c: 'Debout ou assis, regard à l’horizontale. Recule le menton bien droit, comme pour faire un double menton, tiens 2 s, relâche.', r: 5 },
+      { t: 'Bras au ciel',
+        c: 'Debout, pieds largeur de hanches. Entrelace les doigts, pousse les paumes vers le plafond, grandis-toi, puis penche-toi très légèrement en arrière.', s: 20 },
+      { t: 'Assis-debout', aka: 'sit-to-stand',
+        c: 'Devant ta chaise, pieds largeur de hanches. Assieds-toi puis relève-toi, sans t’aider des mains si possible.', r: 10 },
     ],
   },
   {
     id: 'nuque', nom: 'Nuque & épaules', icone: '💆',
     sous: 'Tensions cervicales, assis ou debout',
+    materiel: 'Assis ou debout, aucun matériel. Dernière étape près d’une porte si possible.',
     steps: [
-      { t: 'Rentrés de menton', c: 'Assis grand. Recule doucement le menton, tiens 2 s, relâche. Lentement.', r: 10 },
-      { t: 'Inclinaison — droite', c: 'Oreille droite vers l’épaule, épaules basses. La main peut peser doucement, sans tirer.', s: 30 },
-      { t: 'Inclinaison — gauche', c: 'Oreille gauche vers l’épaule, épaules basses. Respire dans l’étirement.', s: 30 },
-      { t: 'Demi-rotations du cou', c: 'Menton vers une épaule puis l’autre, lentement, amplitude confortable.', r: 8 },
-      { t: 'Roulements d’épaules', c: 'Grands cercles vers l’arrière, amples et lents.', r: 15 },
-      { t: 'Serre les omoplates', c: 'Rapproche les omoplates comme pour pincer un crayon, tiens 2 s, relâche.', r: 12 },
-      { t: 'Ouverture de poitrine', c: 'Debout, mains croisées derrière le dos ou dans l’encadrement d’une porte. Poitrine ouverte, souffle long.', s: 30 },
+      { t: 'Rentrés de menton', aka: 'chin tuck',
+        c: 'Assis grand, dos décollé du dossier, regard à l’horizontale. Recule le menton bien droit (double menton), tiens 2 s, relâche. Lent, sans forcer.', r: 10 },
+      { t: 'Inclinaison de tête — droite', aka: 'étirement du trapèze supérieur',
+        c: 'Assis, épaule gauche qui reste basse. Amène l’oreille droite vers l’épaule droite, puis pose la main droite sur le crâne : son poids suffit, on ne tire pas. Respire dans l’étirement.', s: 30 },
+      { t: 'Inclinaison de tête — gauche', aka: 'étirement du trapèze supérieur',
+        c: 'Même chose de l’autre côté : oreille gauche vers l’épaule gauche, épaule droite basse, main gauche posée sans tirer.', s: 30 },
+      { t: 'Demi-rotations du cou',
+        c: 'Assis, menton légèrement rentré. Tourne lentement la tête pour regarder par-dessus l’épaule droite, reviens au centre, puis à gauche. Amplitude confortable.', r: 8 },
+      { t: 'Roulements d’épaules', aka: 'shoulder rolls',
+        c: 'Monte les épaules vers les oreilles, roule-les vers l’arrière, laisse-les redescendre. Grands cercles amples et lents.', r: 15 },
+      { t: 'Serre les omoplates', aka: 'scapular squeeze',
+        c: 'Assis ou debout, bras le long du corps, coudes légèrement pliés. Rapproche les omoplates comme pour pincer un crayon entre elles, tiens 2 s, relâche.', r: 12 },
+      { t: 'Ouverture de poitrine', aka: 'doorway stretch (étirement des pectoraux)',
+        c: 'Debout dans l’encadrement d’une porte, avant-bras sur les montants, coudes à hauteur d’épaules. Avance d’un petit pas jusqu’à sentir l’étirement devant les épaules. Sans porte : mains croisées derrière le dos, poitrine ouverte.', s: 30 },
     ],
   },
   {
     id: 'dos', nom: 'Dos & hanches', icone: '🧍',
-    sous: 'Raideurs du dos, au sol et sur chaise',
+    sous: 'Raideurs du dos, chaise puis sol',
+    materiel: 'Une chaise, puis au sol (tapis ou moquette).',
     steps: [
-      { t: 'Chat-vache', c: 'À quatre pattes : dos rond en soufflant, dos creux en inspirant. Au rythme du souffle.', r: 10 },
-      { t: 'Extension sur dossier', c: 'Assis, mains derrière la tête : enroule le haut du dos sur le dossier et ouvre vers le plafond.', r: 10 },
-      { t: 'Rotation du buste — droite', c: 'Assis, tourne le buste vers la droite, main sur le dossier. Grandis-toi à chaque inspiration.', s: 25 },
-      { t: 'Rotation du buste — gauche', c: 'Même chose vers la gauche, sans forcer.', s: 25 },
-      { t: 'Fente basse — jambe droite derrière', c: 'Genou droit au sol, l’autre pied devant. Avance doucement le bassin, buste droit.', s: 30 },
-      { t: 'Fente basse — jambe gauche derrière', c: 'Genou gauche au sol. Tu dois sentir l’avant de la hanche s’ouvrir, sans douleur.', s: 30 },
-      { t: 'Pont fessier', c: 'Allongé, pieds au sol : monte le bassin en serrant les fessiers, redescends lentement.', r: 12 },
-      { t: 'Posture de l’enfant', c: 'Assis sur les talons, bras allongés devant, front vers le sol. Souffle long.', s: 45 },
+      { t: 'Chat-vache', aka: 'cat-cow / cat-camel',
+        c: 'À quatre pattes, mains sous les épaules, genoux sous les hanches. En soufflant, arrondis tout le dos vers le plafond ; en inspirant, creuse-le en levant le regard. Lent, au rythme du souffle.', r: 10 },
+      { t: 'Extension sur dossier', aka: 'extension thoracique',
+        c: 'Assis, le dossier arrivant au milieu du dos, mains derrière la nuque, coudes ouverts. Enroule le haut du dos par-dessus le dossier en ouvrant la poitrine vers le plafond, puis reviens.', r: 10 },
+      { t: 'Rotation du buste — droite', aka: 'seated twist',
+        c: 'Assis, pieds à plat au sol. Grandis-toi en inspirant, puis tourne le buste vers la droite en t’aidant du dossier, bassin qui reste face à l’avant. Tiens et respire.', s: 25 },
+      { t: 'Rotation du buste — gauche', aka: 'seated twist',
+        c: 'Même chose vers la gauche : on se grandit à l’inspiration, on tourne un peu plus à l’expiration, sans forcer.', s: 25 },
+      { t: 'Fente basse — genou droit au sol', aka: 'étirement du psoas (hip flexor stretch)',
+        c: 'Pose le genou droit au sol (coussin si besoin), pied gauche à plat devant. Buste droit, serre la fesse droite et avance doucement le bassin : l’étirement se sent devant la hanche droite.', s: 30 },
+      { t: 'Fente basse — genou gauche au sol', aka: 'étirement du psoas (hip flexor stretch)',
+        c: 'Même chose de l’autre côté : genou gauche au sol, bassin qui avance doucement, buste droit. Jamais de douleur, juste une tension d’étirement.', s: 30 },
+      { t: 'Pont fessier', aka: 'glute bridge',
+        c: 'Allongé sur le dos, genoux pliés, pieds à plat largeur de hanches, bras le long du corps. Pousse dans les talons, monte le bassin en serrant les fessiers, puis redescends vertèbre par vertèbre.', r: 12 },
+      { t: 'Posture de l’enfant', aka: 'child’s pose',
+        c: 'À genoux, assis sur les talons. Allonge les bras loin devant toi et pose le front vers le sol. Relâche tout le dos, souffle long.', s: 45 },
     ],
   },
   {
     id: 'soir', nom: 'Décompression du soir', icone: '🌙',
     sous: 'Au sol, avant le coucher',
+    materiel: 'Au sol, sur un tapis (ou sur le lit s’il est assez ferme).',
     steps: [
-      { t: 'Genoux-poitrine', c: 'Allongé sur le dos, ramène les genoux vers la poitrine. Berce-toi légèrement.', s: 45 },
-      { t: 'Rotation allongée — droite', c: 'Genoux pliés tombés à droite, épaules au sol, regard à gauche. Laisse peser.', s: 40 },
-      { t: 'Rotation allongée — gauche', c: 'Genoux à gauche, regard à droite. Souffle long.', s: 40 },
-      { t: 'Figure 4 — droite', c: 'Cheville droite sur le genou gauche, ramène la cuisse gauche vers toi.', s: 30 },
-      { t: 'Figure 4 — gauche', c: 'Cheville gauche sur le genou droit, même chose de l’autre côté.', s: 30 },
-      { t: 'Chat-vache lent', c: 'Plus lent qu’en journée, au rythme du souffle.', r: 8 },
-      { t: 'Respiration ventrale', c: 'Allongé, une main sur le ventre : inspire 4 s par le nez, expire 6 s par la bouche.', s: 60 },
+      { t: 'Genoux-poitrine', aka: 'knees to chest',
+        c: 'Allongé sur le dos. Attrape tes genoux et ramène-les doucement vers la poitrine. Tu peux te bercer légèrement de droite à gauche pour masser les lombaires.', s: 45 },
+      { t: 'Rotation allongée — droite', aka: 'supine twist',
+        c: 'Allongé sur le dos, bras en croix, genoux pliés. Laisse tomber les deux genoux à droite, épaules qui restent au sol, tête tournée à gauche. Laisse peser, respire.', s: 40 },
+      { t: 'Rotation allongée — gauche', aka: 'supine twist',
+        c: 'Même chose de l’autre côté : genoux à gauche, tête à droite, épaules au sol. Souffle long.', s: 40 },
+      { t: 'Figure 4 — droite', aka: 'étirement du piriforme (figure 4 stretch)',
+        c: 'Allongé sur le dos, genoux pliés. Pose la cheville droite sur le genou gauche, puis attrape l’arrière de la cuisse gauche et ramène-la vers toi. L’étirement se sent dans la fesse droite.', s: 30 },
+      { t: 'Figure 4 — gauche', aka: 'étirement du piriforme (figure 4 stretch)',
+        c: 'Même chose de l’autre côté : cheville gauche sur le genou droit, cuisse droite ramenée vers toi.', s: 30 },
+      { t: 'Chat-vache lent', aka: 'cat-cow',
+        c: 'À quatre pattes, mains sous les épaules. Arrondis le dos en soufflant, creuse-le en inspirant, encore plus lentement qu’en journée.', r: 8 },
+      { t: 'Respiration ventrale', aka: 'respiration diaphragmatique',
+        c: 'Allongé sur le dos, genoux pliés, une main sur le ventre. Inspire 4 s par le nez en gonflant le ventre, expire 6 s par la bouche. C’est la main qui se soulève, pas la poitrine.', s: 60 },
     ],
   },
 ];
@@ -124,16 +155,44 @@ function renderHomeCard() {
 
 /* ================= séance guidée ================= */
 
-let run = null;  // { routine, idx, did, startTs, endAt, remain, paused }
+let run = null;      // { routine, idx, did, startTs, endAt, remain, paused, prep }
+let pending = null;  // routine affichée dans l'aperçu, pas encore lancée
 let tick = null;
+const PREP_MS = 5000; // « Installe-toi » avant chaque étape minutée
 
 function startRoutine(id) {
   const r = byId.get(id);
   if (!r) return;
-  run = { routine: r, idx: -1, did: 0, startTs: Date.now(), endAt: 0, remain: 0, paused: false };
+  pending = r;
+  run = null;
+  $('#pp-done').hidden = true;
+  $('#pp-live').hidden = true;
+  $('#pp-preview').hidden = false;
+  renderPreview(r);
+  A.goto('pauses-player');
+}
+
+function renderPreview(r) {
+  $('#ppv-title').textContent = `${r.icone} ${r.nom}`;
+  $('#ppv-materiel').textContent = `${r.materiel} Environ ${dureeMin(r)} min.`;
+  $('#ppv-steps').innerHTML = r.steps.map((st, i) => `
+    <div class="ppv-step">
+      <div class="ppv-head">
+        <b>${i + 1}. ${st.t}</b>
+        <span class="routine-meta">${st.s ? `${st.s} s` : `× ${st.r}`}</span>
+      </div>
+      ${st.aka ? `<div class="routine-meta">aussi connu : ${st.aka}</div>` : ''}
+      <div class="ppv-cue">${st.c}</div>
+    </div>`).join('');
+}
+
+function beginRun() {
+  if (!pending) return;
+  run = { routine: pending, idx: -1, did: 0, startTs: Date.now(), endAt: 0, remain: 0, paused: false, prep: false };
+  pending = null;
+  $('#pp-preview').hidden = true;
   $('#pp-done').hidden = true;
   $('#pp-live').hidden = false;
-  A.goto('pauses-player');
   nextStep();
 }
 
@@ -151,14 +210,19 @@ function nextStep(skipped) {
   $('#pp-count').textContent = `${run.idx + 1} / ${run.routine.steps.length}`;
   $('#pp-bar').style.width = `${(run.idx / run.routine.steps.length) * 100}%`;
   $('#pp-step').textContent = st.t;
+  $('#pp-aka').textContent = st.aka ? `aussi connu : ${st.aka}` : '';
   $('#pp-cue').textContent = st.c;
   const suiv = run.routine.steps[run.idx + 1];
   $('#pp-next').textContent = suiv ? `Ensuite : ${suiv.t}` : 'Dernière étape';
+  $('#pp-clock').classList.remove('prep');
 
   if (st.s) {
+    // 5 s pour lire la consigne et se mettre en place, puis le chrono part
     run.paused = false;
-    run.endAt = Date.now() + st.s * 1000;
-    $('#pp-main').textContent = 'Pause';
+    run.prep = true;
+    run.endAt = Date.now() + PREP_MS;
+    $('#pp-main').textContent = 'Commencer';
+    $('#pp-clock').classList.add('prep');
     tick = setInterval(paint, 200);
   } else {
     $('#pp-clock').textContent = `× ${st.r}`;
@@ -168,10 +232,27 @@ function nextStep(skipped) {
   paint();
 }
 
+function startTimed() {
+  const st = step();
+  run.prep = false;
+  run.paused = false;
+  run.endAt = Date.now() + st.s * 1000;
+  $('#pp-clock').classList.remove('prep');
+  $('#pp-main').textContent = 'Pause';
+  blip();
+  paint();
+}
+
 function paint() {
   if (!run || run.idx < 0 || !step()) return;
   const st = step();
   if (!st.s) return; // étape en répétitions : rien à animer
+  if (run.prep) {
+    const remain = run.endAt - Date.now();
+    if (remain <= 0) { startTimed(); return; }
+    $('#pp-clock').textContent = `Installe-toi… ${Math.ceil(remain / 1000)}`;
+    return;
+  }
   const remain = run.paused ? run.remain : run.endAt - Date.now();
   if (remain <= 0) { ring(); nextStep(); return; }
   const sec = Math.ceil(remain / 1000);
@@ -181,7 +262,8 @@ function paint() {
 function mainButton() {
   if (!run || !step()) return;
   const st = step();
-  if (!st.s) { nextStep(); return; }          // « Fait → »
+  if (!st.s) { nextStep(); return; }           // « Fait → »
+  if (run.prep) { startTimed(); return; }      // « Commencer » : saute l'installation
   if (run.paused) {                            // « Reprendre »
     run.endAt = Date.now() + run.remain;
     run.paused = false;
@@ -335,6 +417,25 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && run && !run.paused) { requestWakeLock(); paint(); }
 });
 
+/* bip court de départ d'étape (le long signale la fin) */
+function blip() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const gain = ctx.createGain();
+    gain.connect(ctx.destination);
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.connect(gain);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.2);
+    osc.onended = () => ctx.close();
+  } catch (e) { /* silencieux */ }
+}
+
 function ring() {
   if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
   try {
@@ -387,6 +488,7 @@ $('#ph-byroutine').addEventListener('click', e => {
   if (btn) startRoutine(btn.dataset.go);
 });
 $('#pauses-hist-btn').addEventListener('click', () => A.goto('pauses-hist'));
+$('#ppv-go').addEventListener('click', beginRun);
 $('#pp-main').addEventListener('click', mainButton);
 $('#pp-skip').addEventListener('click', () => { if (run) nextStep(true); });
 $('#pp-stop').addEventListener('click', stopRun);
@@ -400,12 +502,13 @@ window.Pauses = {
     if (view === 'home') renderHomeCard();
     if (view === 'settings') renderPausesSettings();
     if (view === 'pauses-hist') renderHist();
-    if (view === 'pauses-player' && !run && $('#pp-done').hidden) { A.goto('home'); return; }
-    if (view !== 'pauses-player' && run) {
+    if (view === 'pauses-player' && !run && !pending && $('#pp-done').hidden) { A.goto('home'); return; }
+    if (view !== 'pauses-player' && (run || pending)) {
       // on a quitté le lecteur pendant une séance : on ne compte rien
       clearInterval(tick); tick = null;
       releaseWakeLock();
       run = null;
+      pending = null;
     }
   },
   back(view) {
@@ -414,6 +517,7 @@ window.Pauses = {
       clearInterval(tick); tick = null;
       releaseWakeLock();
       run = null;
+      pending = null;
     }
     return false;
   },

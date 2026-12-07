@@ -152,12 +152,24 @@
 
 <!-- ===================== PAUSES — LECTEUR ===================== -->
 <section id="view-pauses-player" class="view" hidden>
+  <div id="pp-preview" hidden>
+    <div class="chart-card">
+      <h2 class="timer-title" id="ppv-title"></h2>
+      <p class="deck-sub" id="ppv-materiel"></p>
+      <div id="ppv-steps"></div>
+    </div>
+    <button class="btn primary big" id="ppv-go">C'est parti</button>
+    <p class="settings-note">Chaque étape minutée commence par 5 secondes pour lire la consigne
+      et se mettre en place. Amplitude confortable, jamais de douleur.</p>
+  </div>
+
   <div id="pp-live">
     <div class="progress"><div id="pp-bar"></div></div>
     <div class="drill-meta"><span id="pp-count"></span><span id="pp-routine"></span></div>
 
     <div class="timer-card">
       <h2 class="timer-title" id="pp-step"></h2>
+      <p class="timer-sub" id="pp-aka"></p>
       <p class="pp-cue" id="pp-cue"></p>
       <div class="timer-clock" id="pp-clock">—</div>
       <div class="deck-actions">
