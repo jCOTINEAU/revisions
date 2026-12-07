@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'revisions-v5';
+const CACHE = 'revisions-v6';
 const ASSETS = [
   './',
   './index.html',

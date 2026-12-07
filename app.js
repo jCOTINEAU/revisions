@@ -36,7 +36,7 @@ function shiftWord(w, d) {
 
 const DEFAULT_SETTINGS = {
   mult:    { newPerDay: 24, fast: 4000, ok: 9000, practiceSize: 20 },
-  letters: { newPerDay: 25, fast: 3000, ok: 6000, practiceSize: 20 },
+  letters: { newPerDay: 25, fast: 3000, ok: 6000, practiceSize: 20, dir: 'both' },
   // fast/ok en ms PAR LETTRE (seuils proportionnels à la longueur du mot)
   cesar:   { newPerDay: 10, fast: 2000, ok: 4000, practiceSize: 10, wordCount: 50, dir: 'both' },
 };
@@ -107,7 +107,13 @@ function catalog(mode, allDirs = false) {
   if (mode === 'mult') {
     for (const t of TABLE_ORDER) for (let i = 1; i <= 12; i++) ids.push(`m-${t}x${i}`);
   } else if (mode === 'letters') {
-    for (let i = 0; i < 25; i++) ids.push(`l-${ALPHABET[i]}`);
+    // « après A » (l-) et « avant B » (b-) appariés : la même paire de lettres
+    // se travaille dans les deux sens, comme pour le César
+    const dir = allDirs ? 'both' : db.settings.letters.dir;
+    for (let i = 0; i < 25; i++) {
+      if (dir !== 'b') ids.push(`l-${ALPHABET[i]}`);
+      if (dir !== 'a') ids.push(`b-${ALPHABET[i + 1]}`);
+    }
   } else {
     const dir = allDirs ? 'both' : db.settings.cesar.dir;
     for (const w of WORDS.slice(0, db.settings.cesar.wordCount)) {
@@ -120,18 +126,25 @@ function catalog(mode, allDirs = false) {
 function cardInfo(id) {
   if (id[0] === 'm') {
     const [a, b] = id.slice(2).split('x').map(Number);
-    return { mode: 'mult', a, b, prompt: `${a} × ${b}`, answer: String(a * b) };
+    const answer = String(a * b);
+    return { mode: 'mult', a, b, prompt: `${a} × ${b}`, answer, display: `${a} × ${b} = ${answer}` };
   }
   if (id[0] === 'c') {
     const dir = id[2];
     const word = id.slice(4);
     const cipher = shiftWord(word, 1);
     return dir === 'e'
-      ? { mode: 'cesar', dir, word, prompt: word, answer: cipher }
-      : { mode: 'cesar', dir, word, prompt: cipher, answer: word };
+      ? { mode: 'cesar', dir, word, prompt: word, answer: cipher, display: `${word} → ${cipher}` }
+      : { mode: 'cesar', dir, word, prompt: cipher, answer: word, display: `${cipher} → ${word}` };
+  }
+  if (id[0] === 'b') {
+    const ch = id.slice(2);
+    const answer = ALPHABET[ALPHABET.indexOf(ch) - 1];
+    return { mode: 'letters', dir: 'b', letter: ch, prompt: ch, answer, display: `${answer} ← ${ch}` };
   }
   const ch = id.slice(2);
-  return { mode: 'letters', letter: ch, prompt: ch, answer: ALPHABET[ALPHABET.indexOf(ch) + 1] };
+  const answer = ALPHABET[ALPHABET.indexOf(ch) + 1];
+  return { mode: 'letters', dir: 'a', letter: ch, prompt: ch, answer, display: `${ch} → ${answer}` };
 }
 function getCard(id) {
   if (!db.cards[id]) {
@@ -262,6 +275,8 @@ function renderHome() {
   }
   document.querySelectorAll('#cesar-dir button').forEach(b =>
     b.classList.toggle('active', b.dataset.dir === db.settings.cesar.dir));
+  document.querySelectorAll('#letters-dir button').forEach(b =>
+    b.classList.toggle('active', b.dataset.dir === db.settings.letters.dir));
   const s = streak();
   $('#home-streak').textContent = s > 0 ? `🔥 ${s} jour${s > 1 ? 's' : ''} d'affilée` : '';
 }
@@ -330,7 +345,8 @@ function nextCard() {
     q.innerHTML = `<span class="q-hint">${hint}</span>${info.prompt} → ?`;
     $('#answer-display').hidden = false;
   } else {
-    q.innerHTML = `<span class="q-hint">Quelle lettre vient après…</span>${info.letter} → ?`;
+    const before = info.dir === 'b';
+    q.innerHTML = `<span class="q-hint">Quelle lettre vient ${before ? 'avant' : 'après'}…</span>${before ? `? ← ${info.letter}` : `${info.letter} → ?`}`;
     $('#answer-display').hidden = true;
   }
   renderInput();
@@ -390,7 +406,7 @@ function submit(ans) {
   if (correct) {
     session.correct++;
     fb.className = 'feedback ok';
-    fb.innerHTML = `<span>✓ ${info.prompt}${info.mode === 'mult' ? ' = ' : ' → '}${info.answer}</span><span class="fb-sub">${fmtSec(ms)}</span>`;
+    fb.innerHTML = `<span>✓ ${info.display}</span><span class="fb-sub">${fmtSec(ms)}</span>`;
     fb.hidden = false;
     setTimeout(nextCard, 800);
   } else {
@@ -399,7 +415,7 @@ function submit(ans) {
     session.queue.splice(Math.min(3, session.queue.length), 0, id);
     session.total++;
     fb.className = 'feedback ko';
-    fb.innerHTML = `<span>✗ ${info.prompt}${info.mode === 'mult' ? ' = ' : ' → '}${info.answer}</span><span class="fb-sub">On la reverra dans un instant</span>`;
+    fb.innerHTML = `<span>✗ ${info.display}</span><span class="fb-sub">On la reverra dans un instant</span>`;
     fb.hidden = false;
     setTimeout(nextCard, 2000);
   }
@@ -551,7 +567,7 @@ function renderStats() {
   renderActivity(mode);
   if (mode === 'mult') renderMultMap(); else if (mode === 'letters') renderLettersMap(); else renderCesarMap();
   $('#map-title').textContent = {
-    mult: 'Maîtrise par multiplication', letters: 'Maîtrise par lettre', cesar: 'Maîtrise par mot (+1 codage · −1 décodage)',
+    mult: 'Maîtrise par multiplication', letters: 'Maîtrise par lettre (→ après · ← avant)', cesar: 'Maîtrise par mot (+1 codage · −1 décodage)',
   }[mode];
   $('#mastery-legend').innerHTML =
     `<span class="legend-item"><span class="swatch" style="background:var(--hairline)"></span>pas encore vue</span>` +
@@ -614,12 +630,13 @@ function renderMultMap() {
 
 function renderLettersMap() {
   const map = $('#mastery-map');
-  map.innerHTML = '<div class="letters-map">' + catalog('letters').map(id => {
+  map.innerHTML = '<div class="letters-map">' + catalog('letters', true).map(id => {
     const info = cardInfo(id);
     const col = cellColor(id);
     const c = db.cards[id];
     const cls = col ? (accuracyStep(c) >= 4 ? 'deep' : accuracyStep(c) >= 2 ? 'mid' : '') : 'unseen';
-    return `<button class="cell ${cls}" data-id="${id}"${col ? ` style="background:${col}"` : ''}>${info.letter}→${info.answer}</button>`;
+    const label = info.dir === 'b' ? `${info.answer}←${info.letter}` : `${info.letter}→${info.answer}`;
+    return `<button class="cell ${cls}" data-id="${id}"${col ? ` style="background:${col}"` : ''}>${label}</button>`;
   }).join('') + '</div>';
 }
 
@@ -638,7 +655,7 @@ function showCardDetail(id) {
   const info = cardInfo(id);
   const c = db.cards[id];
   const el = $('#card-detail');
-  const title = info.mode === 'mult' ? `${info.prompt} = ${info.answer}` : `${info.prompt} → ${info.answer}`;
+  const title = info.display;
   if (!c || !c.reps) {
     el.innerHTML = `<h4>${title}</h4><p style="margin:0;color:var(--muted)">Pas encore vue.</p>`;
   } else {
@@ -737,6 +754,11 @@ $('#practice-letters').addEventListener('click', () => startSession('letters', t
 $('#practice-cesar').addEventListener('click', () => startSession('cesar', true));
 document.querySelectorAll('#cesar-dir button').forEach(b => b.addEventListener('click', () => {
   db.settings.cesar.dir = b.dataset.dir;
+  save();
+  renderHome();
+}));
+document.querySelectorAll('#letters-dir button').forEach(b => b.addEventListener('click', () => {
+  db.settings.letters.dir = b.dataset.dir;
   save();
   renderHome();
 }));
